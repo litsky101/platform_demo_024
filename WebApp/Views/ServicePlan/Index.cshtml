@@ -1,0 +1,93 @@
+﻿@{
+    ViewData["Title"] = "Service Plans";
+}
+@model IEnumerable<ServicePlanViewModel>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show">
+        @TempData["Message"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row mb-4">
+    <div class="col-md-6 float-end">
+        <a class="btn btn-primary" asp-action="Add">Add New Service Plan</a>
+    </div>
+</div>
+
+<table class="table text-center">
+    <thead>
+        <tr>
+            <th align="center">Id</th>
+            <th align="center">Date of Purchase</th>
+            <th align="center">TimeSheets</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var servicePlan in Model)
+        {
+            <tr class="align-middle">
+                <td>@servicePlan.Id</td>
+                <td>@servicePlan.DatePurchase</td>
+                <td>
+                    <a href="javascript:void(0)"
+                       class="open-timesheet-modal"
+                       data-id="@servicePlan.Id">
+                        @servicePlan.TimeSheetCount
+                    </a>
+                </td>
+ 
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="modal fade" id="timesheetModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Timesheets</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+
+            <div class="modal-body" id="timesheetModalBody">
+                <div class="text-center">
+                    Loading...
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".open-timesheet-modal").forEach(function (link) {
+            link.addEventListener("click", function () {
+                const servicePlanId = this.getAttribute("data-id");
+
+                fetch(`/Timesheet/Timesheets?servicePlanId=${servicePlanId}`)
+                    .then(response => response.text())
+                    .then(html => {
+                        let modalBody = document.getElementById("timesheetModalBody");
+                        modalBody.innerHTML = html;
+
+                        let timesheetModal = new bootstrap.Modal(document.getElementById("timesheetModal"));
+                        timesheetModal.show();
+                    })
+                    .catch(err => {
+                        console.error("Error loading timesheets:", err);
+                    });
+            });
+        });
+    });
+</script>

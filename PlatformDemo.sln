@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApp", "WebApp\WebApp.csproj", "{53EF2261-05B2-432E-87A6-D6F80B0D6410}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PresistenceDomain", "PresistenceDomain\PresistenceDomain.csproj", "{8940DAC4-717E-4CCE-85D5-571777EEB919}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{53EF2261-05B2-432E-87A6-D6F80B0D6410}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{53EF2261-05B2-432E-87A6-D6F80B0D6410}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{53EF2261-05B2-432E-87A6-D6F80B0D6410}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{53EF2261-05B2-432E-87A6-D6F80B0D6410}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8940DAC4-717E-4CCE-85D5-571777EEB919}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8940DAC4-717E-4CCE-85D5-571777EEB919}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8940DAC4-717E-4CCE-85D5-571777EEB919}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8940DAC4-717E-4CCE-85D5-571777EEB919}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {73A5A8B7-5962-455F-AE01-341398A7847B}
+	EndGlobalSection
+EndGlobal

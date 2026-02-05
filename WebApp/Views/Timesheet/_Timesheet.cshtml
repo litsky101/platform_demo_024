@@ -1,0 +1,37 @@
+﻿@model IEnumerable<TimesheetViewModel>
+
+<div class="row mb-4">
+    <div class="col-md-6 float-end">
+        <a class="btn btn-primary" asp-controller="Timesheet" asp-action="Add">Add New Timesheet</a>
+    </div>
+</div>
+
+@if(Model.Count() > 0)
+{
+    <table class="table text-center">
+        <thead>
+            <tr>
+                <th align="center">Id</th>
+                <th align="center">Description</th>
+                <th align="center">StartDate</th>
+                <th align="center">EndDate</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var timeSheet in Model)
+            {
+                <tr class="align-middle">
+                    <td>@timeSheet.Id</td>
+                    <td>@timeSheet.Description</td>
+                    <td>@timeSheet.StartDate</td>
+                    <td>@timeSheet.EndDate</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No timesheets found</p>
+}
