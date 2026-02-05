@@ -13,6 +13,11 @@ namespace WebApp.Services
         {
             _context = context;
         }
+
+        /// <summary>
+        /// This function will get Service Plan data with corresponding Timesheets
+        /// </summary>
+        /// <returns></returns>
         public async Task<IEnumerable<ServicePlanViewModel>> GetAllAsync()
         {
             var servicePlans = await _context.ServicePlans
@@ -28,6 +33,11 @@ namespace WebApp.Services
             return servicePlans;
         }
 
+        /// <summary>
+        /// This function will save Service plan data in the database
+        /// </summary>
+        /// <param name="servicePlan"></param>
+        /// <returns></returns>
         public async Task<bool> SaveAsync(ServicePlanViewModel servicePlan)
         {
             var servicePlanModel = new ServicePlan

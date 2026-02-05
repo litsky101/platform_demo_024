@@ -12,6 +12,12 @@ namespace WebApp.Services
         {
             _context = context;
         }
+
+        /// <summary>
+        /// This function will get Timesheet in the database.
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         public async Task<IEnumerable<TimesheetViewModel>> GetById(int id)
         {
             var timesheet = await _context.Timesheets.AsNoTracking()
@@ -28,6 +34,11 @@ namespace WebApp.Services
             return timesheet;
         }
 
+        /// <summary>
+        /// This function will save Timesheet data in the database
+        /// </summary>
+        /// <param name="timesheet"></param>
+        /// <returns></returns>
         public async Task<bool> SaveAsync(TimesheetViewModel timesheet)
         {
             var timeSheet = new Timesheet
